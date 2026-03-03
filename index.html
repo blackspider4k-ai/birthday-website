@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Arfah ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+html,body{
+height:100%;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e7,#ffc0d9,#ffb6c1);
+color:#7a004f;
+perspective:1200px;
+}
+
+/* Floating Hearts */
+.particles{
+position:fixed;width:100%;height:100%;
+pointer-events:none;z-index:0;
+}
+.particle{
+position:absolute;
+color:rgba(255,105,180,0.4);
+font-size:20px;
+animation:float 8s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(100vh) scale(.6);opacity:0}
+10%{opacity:1}
+to{transform:translateY(-10vh) scale(1.3);opacity:0}
+}
+
+/* Slides */
+.slide{
+position:absolute;width:100%;height:100vh;
+display:flex;justify-content:center;align-items:center;
+text-align:center;padding:40px;
+transform:rotateY(90deg);opacity:0;transition:1s ease;
+}
+.slide.active{transform:rotateY(0);opacity:1;}
+
+/* Card */
+.card{
+background:rgba(255,255,255,0.6);
+backdrop-filter:blur(20px);
+border-radius:30px;
+padding:40px;
+max-width:850px;
+box-shadow:0 10px 40px rgba(255,105,180,0.3);
+border:1px solid rgba(255,255,255,0.7);
+}
+
+/* Text */
+h1{font-size:2.6rem;color:#c2185b;text-shadow:0 0 20px rgba(255,105,180,0.4);}
+.glow-name{animation:glowPulse 2s infinite alternate;}
+@keyframes glowPulse{
+from{text-shadow:0 0 10px #ff69b4}
+to{text-shadow:0 0 30px #ff1493}
+}
+p{margin-top:20px;line-height:1.7;font-size:1.2rem;}
+
+/* Buttons */
+button{
+margin-top:25px;padding:14px 32px;border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ff69b4,#ff1493);
+color:white;font-weight:bold;cursor:pointer;
+transition:.3s;box-shadow:0 5px 20px rgba(255,20,147,0.4);
+}
+button:hover{
+transform:scale(1.1);
+box-shadow:0 8px 35px rgba(255,20,147,0.7);
+}
+
+/* Romantic Images */
+.romantic-img{
+width:250px;margin:20px auto;
+filter:drop-shadow(0 0 20px #ff69b4);
+animation:floatImg 4s ease-in-out infinite;
+}
+@keyframes floatImg{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+/* Confetti */
+.confetti{
+position:absolute;width:10px;height:10px;
+background:#ff1493;top:-10px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* LOVE LETTER MODAL */
+.modal{
+position:fixed;top:0;left:0;width:100%;height:100%;
+display:flex;justify-content:center;align-items:center;
+background:rgba(255,192,203,0.4);
+backdrop-filter:blur(8px);
+opacity:0;pointer-events:none;
+transition:.5s;z-index:10;
+}
+.modal.active{opacity:1;pointer-events:all;}
+
+.modal-content{
+background:rgba(255,255,255,0.8);
+border-radius:25px;padding:40px;
+max-width:600px;text-align:left;
+color:#8b004f;
+box-shadow:0 10px 40px rgba(255,105,180,0.4);
+}
+
+.close-btn{
+margin-top:20px;background:#ff1493;
+}
+
+.typing{
+white-space:pre-wrap;
+border-right:2px solid #ff1493;
+overflow:hidden;
+}
+
+/* BIG HEART ENDING */
+.big-heart-container{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+pointer-events:none;
+z-index:20;
+opacity:0;
+transition:1s;
+}
+
+.big-heart{
+font-size:180px;
+color:#ff1493;
+text-shadow:0 0 40px #ff69b4;
+animation:heartbeat 1s infinite;
+position:relative;
+}
+
+.big-heart-text{
+position:absolute;
+font-size:28px;
+color:white;
+font-weight:bold;
+text-shadow:0 0 20px #ff1493;
+}
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.1)}
+}
+
+.heart-particle{
+position:absolute;
+color:#ff69b4;
+font-size:20px;
+animation:explode 2s forwards;
+}
+
+@keyframes explode{
+to{
+transform:translate(var(--x),var(--y)) scale(0);
+opacity:0;
+}
+}
+
+@media(max-width:600px){
+.big-heart{font-size:120px;}
+.big-heart-text{font-size:18px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<audio id="bgMusic" loop preload="auto">
+<source src="romantic-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SLIDES (UNCHANGED) -->
+<div class="slide active">
+<div class="card">
+<h1>Happy Birthday <span class="glow-name">Arfah ❤️</span></h1>
+<p>This is not just a website…<br>This is my heart opening for you.</p>
+<button onclick="nextSlide()">Begin Our Forever</button>
+</div>
+</div>
+
+<div class="slide">
+<div class="card">
+<p>Before I met you, something was missing.<br>
+Then you came… and everything changed.</p>
+<button onclick="nextSlide()">More ❤️</button>
+</div>
+</div>
+
+<div class="slide">
+<div class="card">
+<img class="romantic-img" src="https://png.pngtree.com/png-clipart/20250212/original/pngtree-romantic-animated-couple-walking-together-png-image_19789917.png">
+<p>When we sit together, the world disappears.<br>It’s just you and me.</p>
+<button onclick="nextSlide()">More ❤️</button>
+</div>
+</div>
+
+<div class="slide">
+<div class="card">
+<h1>Our Love ❤️</h1>
+<img class="romantic-img" src="https://png.pngtree.com/png-vector/20241213/ourmid/pngtree-romantic-couple-surrounded-by-hearts-symbolizing-love-and-affection-png-image_14752063.png">
+<p>Your smile melts my heart.<br>Your love completes my world.</p>
+<button onclick="nextSlide()">More ❤️</button>
+</div>
+</div>
+
+<div class="slide">
+<div class="card">
+<h1>I Wrote Something For You 💌</h1>
+<button onclick="openLetter()">Read My Love Letter</button>
+<button onclick="nextSlide()">More ❤️</button>
+</div>
+</div>
+
+<div class="slide">
+<div class="card">
+<h1>Happy Birthday My Love 🎂</h1>
+<p>You are my greatest blessing.</p>
+<h1 style="margin-top:20px">I Love You Forever ❤️</h1>
+<p style="margin-top:40px;font-size:0.9rem">
+There is no next page…<br>
+Because I want forever with you.
+</p>
+</div>
+</div>
+
+<!-- BIG HEART END -->
+<div class="big-heart-container" id="bigHeartContainer">
+<div class="big-heart">❤️
+<div class="big-heart-text">Adeel Loves Arfah ❤️</div>
+</div>
+</div>
+
+<script>
+
+/* Floating hearts background */
+const container=document.getElementById("particles");
+for(let i=0;i<40;i++){
+let p=document.createElement("div");
+p.className="particle";
+p.innerHTML="❤️";
+p.style.left=Math.random()*100+"%";
+p.style.animationDuration=6+Math.random()*4+"s";
+container.appendChild(p);
+}
+
+/* Slides */
+let slides=document.querySelectorAll(".slide");
+let current=0;
+
+function nextSlide(){
+slides[current].classList.remove("active");
+current++;
+if(current<slides.length){
+slides[current].classList.add("active");
+}
+if(current===slides.length-1){
+confetti();
+setTimeout(showBigHeart,3000);
+}
+}
+
+/* Confetti */
+function confetti(){
+for(let i=0;i<120;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"%";
+c.style.animationDuration=3+Math.random()*3+"s";
+document.body.appendChild(c);
+}
+}
+
+/* BIG HEART APPEAR + EXPLODE */
+function showBigHeart(){
+const container=document.getElementById("bigHeartContainer");
+container.style.opacity=1;
+
+setTimeout(()=>{
+explodeHeart();
+},4000);
+}
+
+function explodeHeart(){
+const heart=document.querySelector(".big-heart");
+heart.style.animation="none";
+
+for(let i=0;i<60;i++){
+let p=document.createElement("div");
+p.className="heart-particle";
+p.innerHTML="❤️";
+p.style.left="50%";
+p.style.top="50%";
+p.style.setProperty("--x",(Math.random()*400-200)+"px");
+p.style.setProperty("--y",(Math.random()*400-200)+"px");
+document.body.appendChild(p);
+}
+
+heart.style.opacity=0;
+}
+
+/* Auto Music */
+const music=document.getElementById("bgMusic");
+let musicStarted=false;
+document.querySelectorAll("button").forEach(btn=>{
+btn.addEventListener("click",function(){
+if(!musicStarted){
+music.volume=0.4;
+music.play().then(()=>{musicStarted=true;}).catch(()=>{});
+}
+});
+});
+
+</script>
+
+</body>
+</html>
